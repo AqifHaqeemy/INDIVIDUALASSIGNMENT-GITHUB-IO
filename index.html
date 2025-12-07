@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Student Portal</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Enhanced Professional Theme */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .login-container {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .login-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px 15px 0 0 !important;
+            padding: 1.5rem;
+        }
+        
+        .login-btn {
+            background: linear-gradient(90deg, #3498db 0%, #2980b9 100%);
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 12px;
+            letter-spacing: 0.5px;
+        }
+        
+        .login-btn:hover {
+            background: linear-gradient(90deg, #2980b9 0%, #2471a3 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+        }
+        
+        .login-input {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid #d1d8e0;
+            color: #2c3e50;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .login-input:focus {
+            background-color: white;
+            border-color: #3498db;
+            color: #2c3e50;
+            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.2);
+            transform: translateY(-1px);
+        }
+        
+        .login-label {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .login-error {
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            padding: 15px;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .login-footer {
+            background-color: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+            color: #7f8c8d;
+            border-radius: 0 0 15px 15px !important;
+            padding: 1rem;
+        }
+        
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            z-index: 10;
+        }
+        
+        .form-icon-input {
+            padding-left: 45px !important;
+        }
+        
+        .login-title {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .login-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .credential-hint {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 1rem;
+            text-align: center;
+            border: 1px dashed #3498db;
+        }
+        
+        .credential-hint p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #2c3e50;
+        }
+        
+        .credential-hint strong {
+            color: #27ae60;
+        }
+        
+        .university-brand {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        
+        .university-brand h2 {
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0.5rem;
+        }
+        
+        .university-brand p {
+            opacity: 0.9;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container login-container">
+        <!-- University Branding -->
+        <div class="university-brand d-none d-md-block">
+            <h2><i class="bi bi-mortarboard-fill me-2"></i>University Student Portal</h2>
+            <p>Access your academic information, courses, and announcements</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5 col-xl-4">
+                <!-- Login Card -->
+                <div class="card shadow-lg login-card">
+                    <div class="card-header login-header text-center">
+                        <h3 class="login-title mb-1"><i class="bi bi-person-circle me-2"></i>Student Login</h3>
+                        <p class="login-subtitle mb-0">Sign in to access your dashboard</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="username" class="form-label login-label">
+                                    <i class="bi bi-person me-1"></i>Username
+                                </label>
+                                <div class="position-relative">
+                                    <i class="bi bi-person-fill form-icon"></i>
+                                    <input type="text" class="form-control login-input form-icon-input" id="username" 
+                                           placeholder="Enter your username" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password" class="form-label login-label">
+                                    <i class="bi bi-key me-1"></i>Password
+                                </label>
+                                <div class="position-relative">
+                                    <i class="bi bi-lock-fill form-icon"></i>
+                                    <input type="password" class="form-control login-input form-icon-input" id="password" 
+                                           placeholder="Enter your password" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn login-btn w-100 mt-3">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Login to Portal
+                            </button>
+                        </form>
+                        
+                        <!-- Credential Hint (for lecturer) -->
+                        <div class="credential-hint">
+                            <p><i class="bi bi-info-circle me-1"></i>Demo Credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+                        </div>
+                        
+                        <!-- Error message (hidden by default) -->
+                        <div id="errorMsg" class="alert login-error mt-4 d-none text-center">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            <strong>Invalid Credentials!</strong><br>
+                            Please use: <strong>admin</strong> / <strong>admin123</strong>
+                        </div>
+                    </div>
+                    <div class="card-footer login-footer text-center">
+                        <small>
+                            <i class="bi bi-shield-check me-1"></i>
+                            Secure Login • © 2025 University Student Portal
+                        </small>
+                    </div>
+                </div>
+                
+                <!-- Mobile University Branding -->
+                <div class="university-brand d-block d-md-none mt-4">
+                    <h5><i class="bi bi-mortarboard-fill me-2"></i>University Portal</h5>
+                    <p class="small">Academic Management System</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

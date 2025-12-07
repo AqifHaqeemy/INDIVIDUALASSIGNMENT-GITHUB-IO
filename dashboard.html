@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Enhanced Professional Theme */
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #333333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        .navbar-dark.bg-primary {
+            background: linear-gradient(90deg, #1a1a1a 0%, #2c3e50 100%) !important;
+            border-bottom: 3px solid #3498db;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+        
+        .dashboard-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            height: 100%;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12) !important;
+            border-color: #3498db;
+        }
+        
+        .card-header {
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px 15px 0 0 !important;
+            font-weight: 600;
+            padding: 1.25rem;
+        }
+        
+        .chart-header {
+            background: linear-gradient(90deg, #3498db 0%, #2980b9 100%) !important;
+        }
+        
+        .stats-header {
+            background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%) !important;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-weight: 800;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 0.5rem;
+        }
+        
+        .welcome-subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        .nav-link.active {
+            color: #ffffff !important;
+            background: linear-gradient(90deg, #3498db 0%, #2980b9 100%);
+            border-radius: 6px;
+            font-weight: 600;
+            padding: 8px 16px !important;
+        }
+        
+        .nav-link {
+            color: #ecf0f1 !important;
+            font-weight: 500;
+            padding: 8px 16px !important;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover:not(.active) {
+            color: #3498db !important;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 6px;
+        }
+        
+        .nav-link.text-warning {
+            color: #f1c40f !important;
+            font-weight: 600;
+            background-color: rgba(241, 196, 15, 0.1);
+            border-radius: 6px;
+        }
+        
+        .list-group-item {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-color: rgba(52, 152, 219, 0.1);
+            color: #2c3e50;
+            padding: 1rem 1.25rem;
+            transition: all 0.3s ease;
+            border-left: none;
+            border-right: none;
+        }
+        
+        .list-group-item:first-child {
+            border-top: none;
+        }
+        
+        .list-group-item:last-child {
+            border-bottom: none;
+        }
+        
+        .list-group-item:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .list-group-item strong {
+            color: #3498db;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .stats-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .gpa-icon { background-color: rgba(52, 152, 219, 0.1); color: #3498db; }
+        .courses-icon { background-color: rgba(46, 204, 113, 0.1); color: #27ae60; }
+        .assignments-icon { background-color: rgba(155, 89, 182, 0.1); color: #8e44ad; }
+        .attendance-icon { background-color: rgba(241, 196, 15, 0.1); color: #f39c12; }
+        
+        .stats-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stats-label {
+            flex: 1;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .stats-value {
+            color: #2c3e50;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .chart-container {
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+        }
+        
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: #95a5a6;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(52, 152, 219, 0.1);
+        }
+        
+        .quick-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .quick-stat {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(52, 152, 219, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .quick-stat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .quick-stat-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .quick-stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .quick-stat-label {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .user-welcome {
+            background: linear-gradient(90deg, rgba(52, 152, 219, 0.1) 0%, rgba(41, 128, 185, 0.1) 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENHANCED NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-mortarboard-fill me-2"></i>Student Portal
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">
+                            <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html">
+                            <i class="bi bi-journal-text me-1"></i>My Courses
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="announcements.html">
+                            <i class="bi bi-megaphone me-1"></i>Announcements
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-warning" href="index.html">
+                            <i class="bi bi-box-arrow-right me-1"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD CONTENT -->
+    <div class="container mt-4">
+        <!-- Welcome Section -->
+        <div class="user-welcome">
+            <h1><i class="bi bi-person-circle text-primary me-2"></i>Welcome back, Admin!</h1>
+            <p class="welcome-subtitle">Here's your academic summary for Semester 4, 2025</p>
+        </div>
+        
+        <!-- Quick Stats Grid -->
+        <div class="quick-stats-grid mb-4">
+            <div class="quick-stat">
+                <div class="quick-stat-icon text-primary">
+                    <i class="bi bi-award"></i>
+                </div>
+                 <div class="quick-stat-value">3.40</div>
+                <div class="quick-stat-label">Current GPA</div>
+            </div>
+            <div class="quick-stat">
+                <div class="quick-stat-icon text-success">
+                    <i class="bi bi-journals"></i>
+                </div>
+                <div class="quick-stat-value">5</div>
+                <div class="quick-stat-label">Courses</div>
+            </div>
+            <div class="quick-stat">
+                <div class="quick-stat-icon text-warning">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <div class="quick-stat-value">3</div>
+                <div class="quick-stat-label">Due Assignments</div>
+            </div>
+            <div class="quick-stat">
+                <div class="quick-stat-icon text-info">
+                    <i class="bi bi-person-check"></i>
+                </div>
+                <div class="quick-stat-value">85%</div>
+                <div class="quick-stat-label">Attendance</div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <!-- Chart Card -->
+            <div class="col-lg-8 mb-4">
+                <div class="dashboard-card shadow">
+                    <div class="card-header chart-header">
+                        <h5 class="mb-0"><i class="bi bi-bar-chart-fill me-2"></i>Semester 4 Grades Performance</h5>
+                    </div>
+                    <div class="card-body chart-container">
+                        <canvas id="gradesChart"></canvas>
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Based on continuous assessment and mid-term examinations
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Summary Card -->
+            <div class="col-lg-4 mb-4">
+                <div class="dashboard-card shadow">
+                    <div class="card-header stats-header">
+                        <h5 class="mb-0"><i class="bi bi-clipboard-data me-2"></i>Academic Overview</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-item">
+                            <div class="stats-icon gpa-icon">
+                                <i class="bi bi-award"></i>
+                            </div>
+                            <div class="stats-label">Current GPA</div>
+                            <div class="stats-value">3.40</div>
+                        </div>
+                        
+                        <div class="stats-item">
+                            <div class="stats-icon courses-icon">
+                                <i class="bi bi-journals"></i>
+                            </div>
+                            <div class="stats-label">Courses Enrolled</div>
+                            <div class="stats-value">5</div>
+                        </div>
+                        
+                        <div class="stats-item">
+                            <div class="stats-icon assignments-icon">
+                                <i class="bi bi-calendar-check"></i>
+                            </div>
+                            <div class="stats-label">Assignments Due</div>
+                            <div class="stats-value">3</div>
+                        </div>
+                        
+                        <div class="stats-item">
+                            <div class="stats-icon attendance-icon">
+                                <i class="bi bi-person-check"></i>
+                            </div>
+                            <div class="stats-label">Attendance Rate</div>
+                            <div class="stats-value">85%</div>
+                        </div>
+                        
+                        <div class="stats-item">
+                            <div class="stats-icon" style="background-color: rgba(231, 76, 60, 0.1); color: #e74c3c;">
+                                <i class="bi bi-credit-card"></i>
+                            </div>
+                            <div class="stats-label">Fees Status</div>
+                            <div class="stats-value" style="color: #27ae60;">Paid</div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="text-center">
+                            <button class="btn btn-outline-primary w-100">
+                                <i class="bi bi-download me-2"></i>Download Academic Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Note -->
+        <div class="footer-note">
+            <p>
+                <i class="bi bi-clock-history me-1"></i>
+                Dashboard updated in real-time • Last refresh: December 16, 2025 14:30
+            </p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart Script -->
+    <script>
+        // Wait for page to load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get the canvas element
+            const ctx = document.getElementById('gradesChart').getContext('2d');
+            
+            // Create the chart with enhanced colors
+            const gradesChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['IMS566', 'IMS565', 'IMS564', 'IMS560', 'LCC501'],
+                    datasets: [{
+                        label: 'Marks (%)',
+                        data: [85, 78, 92, 88, 75],
+                        backgroundColor: [
+                            'rgba(52, 152, 219, 0.7)',   // Blue
+                            'rgba(46, 204, 113, 0.7)',   // Green
+                            'rgba(155, 89, 182, 0.7)',   // Purple
+                            'rgba(241, 196, 15, 0.7)',   // Yellow
+                            'rgba(231, 76, 60, 0.7)'     // Red
+                        ],
+                        borderColor: [
+                            'rgba(52, 152, 219, 1)',
+                            'rgba(46, 204, 113, 1)',
+                            'rgba(155, 89, 182, 1)',
+                            'rgba(241, 196, 15, 1)',
+                            'rgba(231, 76, 60, 1)'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 8,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                color: '#2c3e50'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(52, 152, 219, 0.1)'
+                            },
+                            ticks: {
+                                font: {
+                                    size: 12,
+                                    weight: 'bold'
+                                },
+                                color: '#2c3e50'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(52, 152, 219, 0.1)'
+                            },
+                            ticks: {
+                                font: {
+                                    size: 12,
+                                    weight: 'bold'
+                                },
+                                color: '#2c3e50'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
